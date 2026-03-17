@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Free online photobooth website. Create fun photo strips with ScribbleBooth and download instantly.">
+<meta name="keywords" content="online photobooth, photo strip maker, webcam photobooth, scribble photobooth, free photobooth">
+<meta name="author" content="ScribbleBooth">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="ScribbleBooth - Free Online Photobooth">
+<meta property="og:description" content="Take fun photobooth pictures online and download your photo strip instantly.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="preview.png">
+<meta property="og:url" content="https://yourdomain.com">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScribbleBooth – Free Online Photobooth & Photo Strip Maker</title>
+    <!-- Use a handwriting-style Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8975335998184895"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+
+    <!-- SECTION 1: Format Selection -->
+    <section id="selection-screen" class="active-screen">
+        <div class="container">
+            <h1 class="scribble-text">ScribbleBooth</h1>
+            <p class="scribble-sub">Pick your strip style!</p>
+            
+            <div class="format-options">
+                <!-- 4x1 Format -->
+                <button class="format-btn scribble-box" data-format="4x1">
+                    <div class="format-preview four-by-one">
+                        <div class="box"></div><div class="box"></div><div class="box"></div><div class="box"></div>
+                    </div>
+                    <span>Classic (4x1)</span>
+                </button>
+
+                <!-- 3x2 Format -->
+                <button class="format-btn scribble-box" data-format="3x2">
+                    <div class="format-preview three-by-two">
+                        <div class="box"></div><div class="box"></div><div class="box"></div>
+                        <div class="box"></div><div class="box"></div><div class="box"></div>
+                    </div>
+                    <span>Double (3x2)</span>
+                </button>
+
+                <!-- 1x1 Format -->
+                <button class="format-btn scribble-box" data-format="1x1">
+                    <div class="format-preview one-by-one">
+                        <div class="box"></div>
+                    </div>
+                    <span>Single (1x1)</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Camera & Capture -->
+    <section id="camera-screen" class="hidden-screen">
+        <div class="container">
+            <h2 class="scribble-text">Smile!</h2>
+            
+            <div class="viewfinder-container scribble-box">
+                <video id="camera-feed" autoplay playsinline></video>
+                <div id="countdown-overlay" class="hidden">3</div>
+                <div id="flash-overlay"></div>
+            </div>
+
+            <div class="controls">
+                <button id="start-btn" class="scribble-button primary">Start Photobooth</button>
+                <button id="cancel-btn" class="scribble-button secondary">Back</button>
+            </div>
+
+            <div id="shot-indicators" class="shot-indicators">
+                <!-- Filled dynamically based on format -->
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Preview & Assembly -->
+    <section id="preview-screen" class="hidden-screen">
+        <div class="container">
+            <h2 class="scribble-text">Your Strip!</h2>
+            
+            <div class="result-container scribble-box">
+                <!-- The final composited image will be displayed here -->
+                <img id="final-result" class="scribble-img" alt="Your fotobooth strip">
+            </div>
+
+            <div class="controls">
+                <a id="download-btn" class="scribble-button primary" download="scribble-strip.png">Save to Device</a>
+                <button id="restart-btn" class="scribble-button secondary">Take Another</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hidden Canvas for Compositing -->
+    <canvas id="composite-canvas" style="display: none;"></canvas>
+
+    <script src="app.js"></script>
+</body>
+</html>
